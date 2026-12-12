@@ -1,0 +1,13 @@
+# Dependencies
+vendor/
+node_modules/
+
+# Environment files (copy the .env.example files instead)
+.env
+!.env.example
+
+# Local tooling / OS
+.claude/
+.DS_Store
+.idea/
+.vscode/
