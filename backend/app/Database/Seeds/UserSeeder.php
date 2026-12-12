@@ -8,11 +8,17 @@ use CodeIgniter\Database\Seeder;
 
 /**
  * Seeds 12 deterministic sample users (fixed data, so tests and demos are repeatable).
+ * Does nothing if the table already has rows.
  */
 final class UserSeeder extends Seeder
 {
     public function run(): void
     {
+        // Idempotent: safe to run on every deploy without duplicating rows.
+        if ($this->db->table('users')->countAllResults() > 0) {
+            return;
+        }
+
         $now = date('Y-m-d H:i:s');
 
         $users = [
